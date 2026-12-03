@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/*
+ * Mutua design tokens
+ * ------------------------------------------------------------------
+ * brand  – primary actions, focus, selection
+ * give   – skills a person OFFERS (teal)
+ * get    – skills a person WANTS (amber)
+ * ink / muted / line / surface / canvas – neutrals
+ * Semantic colours are used consistently so "offered" vs "wanted"
+ * reads instantly anywhere in the product.
+ */
+@theme {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: #f3f1ff;
+  --color-brand-100: #e8e4ff;
+  --color-brand-200: #d3ccff;
+  --color-brand-300: #b2a5ff;
+  --color-brand-400: #8f78fb;
+  --color-brand-500: #6d4ff2;
+  --color-brand-600: #5b35e0;
+  --color-brand-700: #4b28bd;
+  --color-brand-800: #3e239a;
+  --color-brand-900: #2a1a66;
+
+  --color-give-50: #effcf9;
+  --color-give-100: #d0f6ee;
+  --color-give-200: #a2ecdd;
+  --color-give-500: #14a88b;
+  --color-give-600: #0d8a73;
+  --color-give-700: #0f6e5d;
+
+  --color-get-50: #fff8ed;
+  --color-get-100: #ffeed3;
+  --color-get-200: #ffd9a5;
+  --color-get-500: #f08c1a;
+  --color-get-600: #d56f0b;
+  --color-get-700: #b0530c;
+
+  --color-ink: #1b1830;
+  --color-muted: #6b6883;
+  --color-line: #e7e5ef;
+  --color-surface: #ffffff;
+  --color-canvas: #f7f6fb;
+
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 2px rgb(27 24 48 / 0.04), 0 4px 16px rgb(27 24 48 / 0.06);
+  --shadow-pop: 0 10px 40px rgb(27 24 48 / 0.16);
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+/* Hide scrollbars on horizontal chip rails while keeping scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* Bottom padding that respects the iOS home indicator */
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.5rem);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.28s ease-out both;
+}
